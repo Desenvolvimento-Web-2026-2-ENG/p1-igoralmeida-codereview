@@ -14,7 +14,7 @@
 - **Eixo Temático:** Servidor Web
 - **Severidade:** Crítico
 - **Diagnóstico e Impacto:** No objeto `MIME_TYPES`, a extensão `.css` está associada ao valor `'text/plain; charset=utf-8'` em vez de `'text/css; charset=utf-8'`. Como o documento `index.html` declara `<!DOCTYPE html>` (ativando o Modo Padrão / *Standards Mode*), os navegadores modernos rejeitam folhas de estilo servidas com MIME type incorreto por segurança e conformidade com a especificação. O impacto prático é que o arquivo `styles.css` é ignorado pelo navegador, gerando um aviso no Console e deixando toda a aplicação sem estilização.
-- **Evidência:** `![Bloqueio do styles.css por MIME type incorreto no DevTools](evidencias/evidencias01-mime-css.png)`
+- **Evidência:** `![Bloqueio do styles.css por MIME type incorreto no DevTools](./evidencias/evidencias01-mime-css.png)`
 - **Correção Proposta:**
 ```javascript
 const MIME_TYPES = {
