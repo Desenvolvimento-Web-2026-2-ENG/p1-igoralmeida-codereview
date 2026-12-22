@@ -58,7 +58,7 @@ fs.readFile(caminhoArquivo, (err, data) => {
 - **Eixo Temático:** HTTP
 - **Severidade:** Crítico
 - **Diagnóstico e Impacto:** A rota `GET /api/livros` serializa os dados em JSON com `JSON.stringify(LIVROS_INICIAIS)`, mas envia o cabeçalho `Content-Type: text/html; charset=utf-8` em vez de `application/json; charset=utf-8`. Embora o `fetch()` com `.json()` ainda consiga converter o corpo no cliente, navegadores, proxies e clientes HTTP padronizados interpretam o conteúdo como documento HTML. Ao acessar `/api/livros` diretamente pelo navegador, o payload não é reconhecido como JSON e qualquer marcação HTML presente nos dados pode ser renderizada indevidamente.
-- **Evidência:** `![Cabeçalho Content-Type incorreto na rota /api/livros via curl](./evidencias02-header-api.png)`
+- **Evidência:** `![Cabeçalho Content-Type incorreto na rota /api/livros via curl](./evidencias/evidencias02-header-api.png)`
 - **Correção Proposta:**
 ```javascript
 if (pathname === '/api/livros' && req.method === 'GET') {
@@ -75,7 +75,7 @@ if (pathname === '/api/livros' && req.method === 'GET') {
 - **Eixo Temático:** HTTP
 - **Severidade:** Crítico
 - **Diagnóstico e Impacto:** O fallback ao final do handler responde `200 OK` tanto para URLs inexistentes (ex.: `GET /rota-inexistente`) quanto para requisições com métodos não implementados em rotas válidas (ex.: `POST /api/livros` ou `DELETE /`). Isso quebra a semântica do protocolo HTTP: recursos inexistentes exigem `404 Not Found` e rotas válidas acessadas com métodos não aceitos exigem `405 Method Not Allowed` junto do cabeçalho `Allow`. Na prática, clientes baseados em `fetch()` interpretam `resposta.ok` como `true` mesmo diante de um erro.
-- **Evidência:** `![Testes via curl retornando 200 OK para rota inexistente e método POST](./evidencias03-curl-404-405.png)`
+- **Evidência:** `![Testes via curl retornando 200 OK para rota inexistente e método POST](./evidencias/evidencias03-curl-404-405.png)`
 - **Correção Proposta:**
 ```javascript
 const ROTAS_GET = new Set(['/', '/sobre', '/api/livros', '/styles.css', '/app.js']);
@@ -152,7 +152,7 @@ res.end('Erro: recurso não encontrado.');
 - **Eixo Temático:** JavaScript
 - **Severidade:** Crítico
 - **Diagnóstico e Impacto:** Ao salvar o array `livros` com `localStorage.setItem(STORAGE_KEY, livros)`, a API do `localStorage` converte o valor implicitamente para string usando `.toString()`, gravando literalmente `"[object Object],[object Object],..."`. Quando o usuário recarrega a página (`F5`), a função `carregarLivros` tenta executar `JSON.parse(salvos)` (linha 15), dispara um `SyntaxError`, registra o aviso `Falha ao ler cache local:` no Console e recarrega apenas os dados iniciais da API, perdendo permanentemente todos os livros cadastrados pelo usuário.
-- **Evidência:** `![Valor corrompido no Local Storage e SyntaxError no Console após F5](./evidencias04-localstorage-erro.png)`
+- **Evidência:** `![Valor corrompido no Local Storage e SyntaxError no Console após F5](./evidencias/evidencias04-localstorage-erro.png)`
 - **Correção Proposta:**
 ```javascript
 // Persistência local dos livros
